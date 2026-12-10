@@ -2,240 +2,195 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sorgu Paneli</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorgu Paneli</title>
 
-<style>
-* {
-    box-sizing: border-box;
-}
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #0b1220;
-    color: #fff;
-}
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background: #0b1220;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
 
-.container {
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 20px;
-}
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
 
-h1 {
-    margin-bottom: 20px;
-}
+        h1 {
+            font-size: 26px;
+            margin-bottom: 25px;
+        }
 
-.card {
-    background: #111a2e;
-    border: 1px solid #1f2a44;
-    border-radius: 10px;
-    padding: 15px;
-    margin-bottom: 20px;
-}
+        .card {
+            background: #111a2e;
+            border: 1px solid #1f2a44;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
 
-.row {
-    display: flex;
-    gap: 10px;
-}
+        .search-area {
+            display: flex;
+            gap: 10px;
+        }
 
-input {
-    flex: 1;
-    min-width: 0;
-    padding: 10px;
-    border-radius: 8px;
-    border: 1px solid #2a3b5f;
-    background: #0c1528;
-    color: white;
-    outline: none;
-}
+        input {
+            flex: 1;
+            min-width: 0;
+            padding: 13px;
+            border-radius: 7px;
+            border: 1px solid #263653;
+            background: #0b1220;
+            color: white;
+            outline: none;
+            font-size: 15px;
+        }
 
-input:focus {
-    border-color: #3b82f6;
-}
+        input:focus {
+            border-color: #5278c7;
+        }
 
-button {
-    padding: 10px 15px;
-    border: none;
-    border-radius: 8px;
-    background: #3b82f6;
-    color: white;
-    cursor: pointer;
-}
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+            background: #315ca8;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
 
-button:hover {
-    background: #2563eb;
-}
+        button:hover {
+            background: #416fc0;
+        }
 
-ul {
-    list-style: none;
-    padding: 0;
-}
+        #results {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0 0;
+        }
 
-li {
-    background: #0c1528;
-    padding: 10px;
-    border-radius: 6px;
-    margin-bottom: 8px;
-    border: 1px solid #1f2a44;
-}
+        #results li {
+            margin-top: 9px;
+        }
 
-.muted {
-    color: #94a3b8;
-}
+        .result-button {
+            width: 100%;
+            text-align: left;
+            background: #17243c;
+            border: 1px solid #263653;
+            padding: 14px;
+        }
 
-.nav {
-    text-align: center;
-    margin-top: 20px;
-}
+        .result-button:hover {
+            background: #203454;
+        }
 
-.nav a {
-    display: inline-block;
-    padding: 10px 15px;
-    background: #22c55e;
-    color: white;
-    text-decoration: none;
-    border-radius: 8px;
-}
+        .message {
+            color: #9eacc5;
+            font-size: 14px;
+            padding: 8px 0;
+        }
 
-/* SEARCH RESULTS */
+        /* PROFİL PENCERESİ */
 
-.person-result {
-    cursor: pointer;
-    transition: background .2s, border-color .2s;
-}
+        .profile-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            z-index: 1000;
+        }
 
-.person-result:hover {
-    background: #192a45;
-    border-color: #3b82f6;
-}
+        .profile-card {
+            width: 100%;
+            max-width: 520px;
+            max-height: 85vh;
+            overflow-y: auto;
+            background: #111a2e;
+            border: 1px solid #263653;
+            border-radius: 10px;
+            padding: 22px;
+        }
 
-.person-result button {
-    display: block;
-    width: 100%;
-    padding: 0;
-    text-align: left;
-    background: transparent;
-    font-size: 15px;
-}
+        .profile-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
 
-.person-result button:hover {
-    background: transparent;
-    color: #93c5fd;
-}
+        .profile-header h2 {
+            font-size: 20px;
+            margin: 0;
+        }
 
-/* PROFILE */
+        .close-button {
+            background: #263653;
+            padding: 8px 13px;
+            font-size: 18px;
+        }
 
-.profile-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    background: rgba(0, 0, 0, .75);
-    justify-content: center;
-    align-items: center;
-    padding: 15px;
-}
+        .profile-field {
+            background: #0b1220;
+            border: 1px solid #1f2a44;
+            border-radius: 7px;
+            padding: 12px;
+            margin-bottom: 9px;
+            overflow-wrap: anywhere;
+        }
 
-.profile-overlay.active {
-    display: flex;
-}
+        .profile-field strong {
+            color: #8eaddf;
+            display: block;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
 
-.profile-card {
-    width: 100%;
-    max-width: 470px;
-    max-height: 90vh;
-    overflow-y: auto;
-    background: #111a2e;
-    border: 1px solid #2a3b5f;
-    border-radius: 10px;
-    padding: 20px;
-    animation: appear .2s ease;
-}
+        .profile-field span {
+            font-size: 14px;
+        }
 
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
+        .profile-note {
+            background: #17243c;
+            border: 1px solid #263653;
+            border-radius: 7px;
+            padding: 13px;
+            margin-top: 15px;
+        }
 
-.profile-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #1f2a44;
-    padding-bottom: 12px;
-}
+        .profile-note strong {
+            color: #8eaddf;
+            font-size: 13px;
+        }
 
-.profile-header h2 {
-    font-size: 19px;
-    margin: 0;
-}
+        .profile-note p {
+            font-size: 14px;
+            margin-bottom: 0;
+            white-space: pre-wrap;
+        }
 
-.close-button {
-    background: #263550;
-    padding: 7px 11px;
-}
+        @media (max-width: 500px) {
+            .search-area {
+                flex-direction: column;
+            }
 
-.profile-name {
-    font-size: 22px;
-    font-weight: bold;
-    margin: 20px 0;
-}
-
-.profile-field {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 15px;
-    padding: 13px 5px;
-    border-bottom: 1px solid #1f2a44;
-    font-size: 13px;
-}
-
-.profile-label {
-    color: #94a3b8;
-    flex-shrink: 0;
-}
-
-.profile-value {
-    text-align: right;
-    overflow-wrap: anywhere;
-}
-
-.profile-note {
-    display: block;
-}
-
-.profile-note .profile-value {
-    display: block;
-    text-align: left;
-    margin-top: 9px;
-    color: #cbd5e1;
-}
-
-@media(max-width: 500px) {
-    .container {
-        margin: 15px auto;
-        padding: 15px;
-    }
-
-    .row {
-        flex-direction: column;
-    }
-
-    .row button {
-        padding: 12px;
-    }
-}
-</style>
+            .search-area button {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -245,40 +200,49 @@ li {
     <h1>Sorgu Paneli</h1>
 
     <div class="card">
-        <div class="row">
+
+        <div class="search-area">
             <input
-                id="query"
                 type="text"
-                placeholder="İsim yaz..."
+                id="searchInput"
+                placeholder="İsim veya soyisim girin..."
                 autocomplete="off"
             >
-            <button id="searchButton">Ara</button>
+
+            <button type="button" onclick="search()">
+                Ara
+            </button>
         </div>
+
+        <ul id="results"></ul>
+
     </div>
 
     <div class="card">
-        <h2>Veritabanı Sonuçları</h2>
-
-        <ul id="results">
-            <li class="muted">Arama bekleniyor...</li>
-        </ul>
-    </div>
-
-    <div class="nav">
-        <a href="phantom.html">PhantomNet Aç ➜</a>
+        <a href="phantom.html" style="color:#8eaddf;">
+            Phantom Paneli
+        </a>
     </div>
 
 </div>
 
-<!-- PROFILE WINDOW -->
+
+<!-- PROFİL PENCERESİ -->
 
 <div class="profile-overlay" id="profileOverlay">
 
     <div class="profile-card">
 
         <div class="profile-header">
-            <h2>Kişi Profili</h2>
-            <button class="close-button" id="closeProfile">✕</button>
+            <h2>Profil Bilgileri</h2>
+
+            <button
+                type="button"
+                class="close-button"
+                onclick="closeProfile()"
+            >
+                ×
+            </button>
         </div>
 
         <div id="profileContent"></div>
@@ -287,241 +251,208 @@ li {
 
 </div>
 
+
 <script>
 
-// ====================================
-// KURGU VERİ TABANI
-// ====================================
+// ==========================================
+// VERİTABANI
+// BURAYA KENDİ KURGUSAL VERİLERİNİ EKLE
+// ==========================================
 
 const database = [
 
-    {id:1,name:"Gökalp Çatal",city:"15331170988",role:"Yok"},
-    {id:2,name:"Yuşa Yağız Görgülü",city:"11545153588",role:"Yok"},
-    {id:3,name:"Yusuf Burak Ölmez",city:"17420977164",role:"Yok"},
-    {id:4,name:"İrem Köse",city:"19798020602",role:"Yok"},
-    {id:5,name:"İpek Derin Şahin",city:"15544011900",role:"Yok"},
-    {id:6,name:"Emir Kara",city:"53380785470",role:"Yok"},
-    {id:7,name:"Hidayet Mert Doğan",city:"68275288950",role:"Yok"},
-    {id:8,name:"Yağmur Ada Kaplan",city:"63628443826",role:"Yok"},
-    {id:9,name:"Çağan Serhatlı",city:"57244041344",role:"Yok"},
-    {id:10,name:"Cemal Ege Demirel",city:"16258138778",role:"Yok"},
-    {id:11,name:"Eymen Ün",city:"59395584930",role:"Yok"},
-    {id:12,name:"Arda Türkgenç",city:"17210326226",role:"Yok"},
-    {id:13,name:"Atlas Çelik",city:"19663026654",role:"Yok"},
-    {id:14,name:"Emir Alp Keskin",city:"14416056186",role:"Yok"},
-    {id:15,name:"Elif Karagöz",city:"18834000772",role:"Yok"},
-    {id:16,name:"Yiğit Gök",city:"86776123472",role:"Yok"},
-    {id:17,name:"İsmail Yılmaz",city:"02902146521",role:"Yok"},
-    {id:18,name:"Eylül Yağcıoğlu",city:"16949984066",role:"Yok"},
-    {id:19,name:"Belinay Dağ",city:"17863023718",role:"Yok"},
-    {id:20,name:"Zeynep Asya Çakır",city:"15817155362",role:"Yok"},
-    {id:21,name:"Zeynep Ayça Keskin",city:"46615057992",role:"Yok"},
-    {id:22,name:"Yiğithan Yiğit",city:"11212164244",role:"Yok"},
-    {id:23,name:"Cihangir Koca",city:"53713765704",role:"Yok"},
-    {id:24,name:"Serdil Buğlem Çebi",city:"24194754556",role:"Yok"},
-    {id:25,name:"Kuzey Meta",city:"13819219396",role:"Yok"},
-    {id:26,name:"Metehan Şevgin",city:"32648480982",role:"Yok"},
-    {id:27,name:"İnci Ece Döğer",city:"13375236516",role:"Yok"},
-    {id:28,name:"Arya Başlı",city:"41915165316",role:"Yok"},
-    {id:29,name:"Ela Bayraktar",city:"11992011486",role:"Yok"},
-    {id:30,name:"Ecem Nur Kaya",city:"46705083788",role:"Yok"},
-    {id:31,name:"Rüzgar Günaydın",city:"15127071666",role:"Yok"},
-    {id:32,name:"Emir Eroğlu",city:"71440176594",role:"Yok"},
-    {id:33,name:"Ege Teke",city:"18013080292",role:"Yok"},
-    {id:34,name:"Ozan Erdaş",city:"70822204016",role:"Yok"},
-    {id:35,name:"Ece Kartal",city:"17533097476",role:"Yok"},
-    {id:36,name:"Tibet Özenç",city:"65968365806",role:"Yok"},
-    {id:37,name:"Atlas Erk Atilla",city:"13315092622",role:"Yok"},
-    {id:38,name:"Elisa Öztürk",city:"16366135102",role:"Yok"},
-    {id:39,name:"Bulut Ege Gümüştekin",city:"35656739172",role:"Yok"},
-    {id:40,name:"Zeynep Bölükbaşı",city:"75349053130",role:"Yok"},
-    {id:41,name:"Eylül Dinçer",city:"15817004578",role:"Yok"},
-    {id:42,name:"Vera Atay",city:"14608194788",role:"Yok"},
-    {id:43,name:"Yusuf Ziya Aytaç",city:"17056112878",role:"Yok"},
-    {id:44,name:"Hera Deniz Koca",city:"11617151542",role:"Yok"},
-    {id:45,name:"Arda Türkgenç",city:"17210326226",role:"Yok"},
-    {id:46,name:"Yunus Emre Çiğdem",city:"10321076998",role:"Yok"},
-    {id:47,name:"Emin Çetin",city:"16970999954",role:"Yok"},
-    {id:48,name:"Sevil Ela Zeybek",city:"17884083852",role:"Yok"},
-    {id:49,name:"Tuna Uğurlu",city:"11182020588",role:"Yok"},
-    {id:50,name:"Yaren Gözübüyük",city:"12190017584",role:"Yok"},
-    {id:51,name:"Nagihan Atıcı Polat",city:"29009045560",role:"Yok"},
-    {id:52,name:"Tarık Polat",city:"15611275266",role:"Yok"},
-    {id:53,name:"Ayaz Bektaş",city:"67996291324",role:"Yok"},
-    {id:54,name:"Baybars Ayhan",city:"67054329624",role:"Yok"},
-    {id:55,name:"Fahri Bilgehan Esen",city:"23603775700",role:"Yok"},
-    {id:56,name:"Umut Ali İdare",city:"41666176388",role:"Yok"},
-    {id:57,name:"Defne Soyyiğit",city:"11797857982",role:"Yok"},
-    {id:58,name:"Zeynep Kır",city:"71485181904",role:"Yok"},
-    {id:59,name:"Mustafa Kaan Demir",city:"14035213458",role:"Yok"},
-    {id:60,name:"Ege Sert",city:"15061034246",role:"Yok"},
-    {id:61,name:"Ömer Hoyladı",city:"19957015210",role:"Yok"},
-    {id:62,name:"Akif Ayaz Mamur",city:"60208557812",role:"Yok"},
-    {id:63,name:"Ege Teke",city:"18013080292",role:"Yok"},
-    {id:64,name:"Ezgi Dal",city:"15037179902",role:"Riskli Ajan İhtimali"},
-    {id:65,name:"İpek Zeynep Akın",city:"53866769246",role:"Yok"},
-    {id:66,name:"İsmail Mert Bozdağ",city:"61132527018",role:"Yok"},
-    {id:67,name:"Kıvanç Ülgen",city:"29434795924",role:"Yok"},
-    {id:68,name:"Mina Derin Şahin",city:"59419584106",role:"Yok"},
-    {id:69,name:"Zeynep Ceren Akman",city:"69991231718",role:"Yok"},
-    {id:70,name:"Yiğit Furkan Öztürk",city:"Bulunamadı",role:"Riskli Ajan İhtimali"}
+    {
+        id: 1,
+        identity: "PH-00001",
+        name: "Gökalp",
+        surname: "Çatal",
+        email: "gokalp@example.test",
+        password: "DEMO-1234",
+        phone: "OYUN-1001",
+        note: "Örnek oyuncu kaydı."
+    },
+
+    {
+        id: 2,
+        identity: "PH-00002",
+        name: "Yuşa Yağız",
+        surname: "Görgülü",
+        email: "yusa@example.test",
+        password: "DEMO-5678",
+        phone: "OYUN-1002",
+        note: "İkinci oyuncu kaydı."
+    }
 
 ];
 
-// ====================================
-// PROFİL VERİLERİ
-// ====================================
 
-function generateProfile(item) {
+// ==========================================
+// HTML GÜVENLİK
+// ==========================================
 
-    const parts = item.name.trim().split(/\s+/);
-    const surname = parts.pop();
-    const firstName = parts.join(" ");
+function escapeHTML(value) {
 
-    return {
-        identity: "PH-" + String(item.id).padStart(5,"0"),
-        name: firstName,
-        surname: surname,
-        email: "oyuncu" + item.id + "@example.test",
-        password: "DEMO-" + String(item.id).padStart(4,"0"),
-        phone: item.city,
-        note: item.role === "Yok"
-            ? "Ek bir kayıt bulunmuyor."
-            : item.role
-    };
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+
 }
 
-// ====================================
-// SEARCH
-// ====================================
+
+// ==========================================
+// ARAMA
+// ==========================================
 
 function search() {
 
-    const q = document
-        .getElementById("query")
+    const input = document
+        .getElementById("searchInput")
         .value
-        .toLocaleLowerCase("tr-TR")
-        .trim();
+        .trim()
+        .toLocaleLowerCase("tr-TR");
 
     const results = document.getElementById("results");
 
-    results.replaceChildren();
+    results.innerHTML = "";
 
-    if (!q) {
-        showMessage("Boş sorgu girildi.");
+    if (!input) {
+
+        results.textContent = "Lütfen bir isim girin.";
+        results.className = "message";
+
         return;
+
     }
 
-    const filtered = database.filter(item =>
-        item.name.toLocaleLowerCase("tr-TR").includes(q) ||
-        String(item.id).includes(q)
-    );
+    const matches = database.filter(person => {
 
-    if (filtered.length === 0) {
-        showMessage("Sonuç bulunamadı.");
+        const fullName = (
+            person.name + " " + person.surname
+        ).toLocaleLowerCase("tr-TR");
+
+        return fullName.includes(input);
+
+    });
+
+    if (matches.length === 0) {
+
+        results.textContent = "Sonuç bulunamadı.";
+        results.className = "message";
+
         return;
+
     }
 
-    filtered.forEach(item => {
+    results.className = "";
+
+    matches.forEach(person => {
 
         const li = document.createElement("li");
-        li.className = "person-result";
 
         const button = document.createElement("button");
-        button.textContent = item.name;
+
+        button.type = "button";
+        button.className = "result-button";
+
+        button.textContent =
+            person.name + " " + person.surname;
 
         button.addEventListener("click", () => {
-            showProfile(item);
+            showProfile(person);
         });
 
         li.appendChild(button);
+
         results.appendChild(li);
 
     });
+
 }
 
-function showMessage(message) {
 
-    const li = document.createElement("li");
-    li.className = "muted";
-    li.textContent = message;
+// ==========================================
+// PROFİL GÖSTERME
+// ==========================================
 
-    document.getElementById("results").appendChild(li);
-}
+function showProfile(person) {
 
-// ====================================
-// PROFILE WINDOW
-// ====================================
-
-function showProfile(item) {
-
-    const profile = generateProfile(item);
     const content = document.getElementById("profileContent");
 
-    content.replaceChildren();
-
-    const heading = document.createElement("div");
-    heading.className = "profile-name";
-    heading.textContent = item.name;
-
-    content.appendChild(heading);
+    content.innerHTML = "";
 
     const fields = [
-        ["Kimlik", profile.identity],
-        ["İsim", profile.name],
-        ["Soyisim", profile.surname],
-        ["Mail", profile.email],
-        ["Şifre", profile.password],
-        ["Telefon", profile.phone],
-        ["Not", profile.note]
+
+        ["Kimlik", person.identity],
+        ["İsim", person.name],
+        ["Soyisim", person.surname],
+        ["E-posta", person.email],
+        ["Demo şifre", person.password],
+        ["Telefon / Oyun ID", person.phone]
+
     ];
 
-    fields.forEach(([label,value]) => {
+    fields.forEach(([label, value]) => {
 
         const field = document.createElement("div");
+
         field.className = "profile-field";
 
-        if (label === "Not") {
-            field.classList.add("profile-note");
-        }
+        const title = document.createElement("strong");
 
-        const left = document.createElement("span");
-        left.className = "profile-label";
-        left.textContent = label;
+        title.textContent = label;
 
-        const right = document.createElement("span");
-        right.className = "profile-value";
-        right.textContent = value;
+        const text = document.createElement("span");
 
-        field.append(left,right);
+        text.textContent = value ?? "";
+
+        field.append(title, text);
+
         content.appendChild(field);
 
     });
 
-    document
-        .getElementById("profileOverlay")
-        .classList.add("active");
+    const note = document.createElement("div");
+
+    note.className = "profile-note";
+
+    const noteTitle = document.createElement("strong");
+
+    noteTitle.textContent = "Not";
+
+    const noteText = document.createElement("p");
+
+    noteText.textContent = person.note ?? "";
+
+    note.append(noteTitle, noteText);
+
+    content.appendChild(note);
+
+    document.getElementById("profileOverlay").style.display = "flex";
+
 }
+
+
+// ==========================================
+// PROFİL KAPATMA
+// ==========================================
 
 function closeProfile() {
 
-    document
-        .getElementById("profileOverlay")
-        .classList.remove("active");
+    document.getElementById("profileOverlay").style.display = "none";
 
 }
 
-// ====================================
-// EVENT LISTENERS
-// ====================================
 
-document
-    .getElementById("searchButton")
-    .addEventListener("click",search);
+// ==========================================
+// ENTER İLE ARAMA
+// ==========================================
 
-document
-    .getElementById("query")
-    .addEventListener("keydown",event => {
+document.getElementById("searchInput")
+    .addEventListener("keydown", event => {
 
         if (event.key === "Enter") {
             search();
@@ -529,27 +460,32 @@ document
 
     });
 
-document
-    .getElementById("closeProfile")
-    .addEventListener("click",closeProfile);
 
-document
-    .getElementById("profileOverlay")
-    .addEventListener("click",event => {
+// ==========================================
+// ESC İLE KAPATMA
+// ==========================================
 
-        if (event.target.id === "profileOverlay") {
-            closeProfile();
-        }
-
-    });
-
-document.addEventListener("keydown",event => {
+document.addEventListener("keydown", event => {
 
     if (event.key === "Escape") {
         closeProfile();
     }
 
 });
+
+
+// ==========================================
+// DIŞARI TIKLAYINCA KAPATMA
+// ==========================================
+
+document.getElementById("profileOverlay")
+    .addEventListener("click", event => {
+
+        if (event.target.id === "profileOverlay") {
+            closeProfile();
+        }
+
+    });
 
 </script>
 
