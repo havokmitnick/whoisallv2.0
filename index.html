@@ -259,31 +259,39 @@
 // BURAYA KENDİ KURGUSAL VERİLERİNİ EKLE
 // ==========================================
 
-const database = [
 
-    {
-        id: 1,
-        identity: "PH-00001",
-        name: "Gökalp",
-        surname: "Çatal",
-        email: "gokalp@example.test",
-        password: "DEMO-1234",
-        phone: "OYUN-1001",
-        note: "Örnek oyuncu kaydı."
-    },
+let database = [];
 
-    {
-        id: 2,
-        identity: "PH-00002",
-        name: "Yuşa Yağız",
-        surname: "Görgülü",
-        email: "yusa@example.test",
-        password: "DEMO-5678",
-        phone: "OYUN-1002",
-        note: "İkinci oyuncu kaydı."
+async function loadDatabase() {
+    const results = document.getElementById("results");
+
+    try {
+        const response = await fetch("./config.json", {
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error("Config dosyası yüklenemedi.");
+        }
+
+        const config = await response.json();
+
+        if (!Array.isArray(config.database)) {
+            throw new Error("Database formatı geçersiz.");
+        }
+
+        database = config.database;
+
+        results.textContent = "Veritabanı hazır.";
+
+    } catch (error) {
+        console.error(error);
+        results.textContent = "Veritabanı yüklenemedi.";
     }
+}
 
-];
+loadDatabase();
+
 
 
 // ==========================================
@@ -308,6 +316,12 @@ function escapeHTML(value) {
 // ==========================================
 
 function search() {
+    
+    if (database.length === 0) {
+    document.getElementById("results").textContent =
+        "Veritabanı henüz yüklenmedi.";
+    return;
+}
 
     const input = document
         .getElementById("searchInput")
